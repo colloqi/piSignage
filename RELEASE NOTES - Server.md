@@ -13,6 +13,21 @@ For player-side notes, see:
 
 ---
 
+#### 5.6.5   Server Release
+1. Google Drive: a connected Google account now gives piSignage access only to the files chosen for it, not to the whole Drive
+    - Files are chosen in Google's own file picker, for assets that players download, for files synced to the asset library and for the App Store Drive app (up to 100 files in the app)
+    - Google accounts connected earlier keep working as before; after such an account is reconnected, choose the files again in place of its folders. Until then the assets and the files on the players are kept, but are no longer updated
+    - A chosen file that cannot be read for a while stays in the asset library and on the players; a file moved to the trash in Drive is removed
+    - Reconnecting a Google account no longer removes Drive or Calendar access that the account already uses when a permission is left unticked; the account is left unchanged and the sign-in can be repeated
+    - Server side in this release; choosing files needs a New UI release with the file picker
+    - Self-hosted with its own Google client: add the `drive.file` scope, enable the Google Picker API and set `pickerApiKey` and `appId` under `apiKeys.googleDrive`
+2. Canvas: designs made in the Canvas editor are stored on the server with the account, so they are available from any browser
+    - Pictures used in a design count towards the account's storage
+    - A brand kit of colours, fonts and a logo can be saved for the account
+    - Server side in this release; the Canvas editor comes with the New UI
+3. pisignage.com: sign-in attempts from one network address are limited to 60 in 5 minutes
+4. Files stored on S3 are saved with their content type
+
 #### 5.6.4   Server Release
 1. App Store apps with Google and Microsoft content (documents, folders, sheets, calendars, meeting rooms)
     - An app now holds a key for the one item it shows, instead of a link that covers the whole connected account
