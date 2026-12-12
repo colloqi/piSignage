@@ -27,6 +27,15 @@ For player-side notes, see:
     - Server side in this release; the Canvas editor comes with the New UI
 3. pisignage.com: sign-in attempts from one network address are limited to 60 in 5 minutes
 4. Files stored on S3 are saved with their content type
+5. Self-hosted: the server can now be installed with Docker
+    - The server and MongoDB run in separate containers, with a small nginx container in front so that everything is served on one port
+    - The image is built on your own machine from the release zip; there is no image registry to connect to
+    - Settings are a short `.env` file (the domain and a database password), and the install is `docker compose up -d --build`
+    - The database, media, configuration and license are kept in folders next to the compose file; an upgrade is the new release zip and the same command
+    - HTTPS is provided by your own reverse proxy or load balancer in front, which forwards to one port
+    - A Docker install needs a license issued for the domain only, not for the machine; ask for one when you order or move to Docker
+    - See "Docker install" in the installation instructions that come with the release
+6. Self-hosted: installing or upgrading the server no longer installs development tools alongside it, so the install is smaller and faster
 
 #### 5.6.4   Server Release
 1. App Store apps with Google and Microsoft content (documents, folders, sheets, calendars, meeting rooms)
