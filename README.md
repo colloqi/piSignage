@@ -46,7 +46,6 @@ It includes **Player2 5.6.2**:
 - **Canvas designs are stored on the server** with the account, so they are available from any browser.
   The Canvas editor comes with the New UI.
 - **Docker install for self-hosted servers**, built on your own machine from the release zip.
-- Sign-in attempts on pisignage.com from one network address are limited to 60 in 5 minutes
 - From 5.6.4:
   - App Store apps with Google and Microsoft content show it only on the account's own players
   - Passwords, tokens and other credentials are masked in the audit log
