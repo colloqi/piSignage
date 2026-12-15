@@ -9,6 +9,38 @@ For server-side notes, see [RELEASE NOTES - Server.md](<RELEASE NOTES - Server.m
 
 ## Player2 (version 4.x.x onwards)  
 
+### 5.6.5 (Android and Amazon Signage Stick app)
+
+An update to the Android and Amazon Signage Stick app; the Raspberry Pi and Linux player stays at 5.6.3. Video plays more smoothly from one video to the next, a deploy made while the player was off is no longer missed, the menu follows portrait layouts, and the app runs on older Android devices. There was no Android 5.6.4 release. The app is on the Google Play Store and the Amazon Appstore.
+
+#### New features
+
+1. **Player details for uploaded HTML assets** — An uploaded `.html` asset can read the player's serial number, IP address, name and group with `JSON.parse(window.name)`, for example to show content for that screen. Weblinks still take these through the `__cpuid__`, `__ipaddress__`, `__playername__` and `__group__` placeholders in the URL.
+2. **Menu follows portrait layouts** — On a portrait layout the menu opens along the left edge of the content as it is shown, instead of the left edge of the display.
+3. **Older Android devices** — The app and its PDF display now run on Android System WebView from Chrome 51, which covers Android 7.0 devices that have never updated their WebView. Before, the app could stay on its start-up screen on a WebView older than Chrome 71.
+
+#### Improvements
+
+1. **Smoother video-to-video playback** — A zone keeps its video player for the next video instead of setting up a new one each time, so the gap between videos is shorter.
+2. **Smoother video on Amazon Signage Stick** — Video in landscape layouts is drawn in a way the device can show more efficiently.
+3. **YouTube captions are off** — Captions in YouTube videos are turned off unless the group's show-subtitles setting is on.
+4. **Weblinks take the remote** — While a weblink is on screen, OK and the arrow keys go to the web page, so pages with buttons and menus can be used with the remote. See the upgrade notes for how to open the menu.
+5. **RSS ticker keeps its items** — If the feed cannot be fetched, the ticker keeps showing the last items and tries again after a minute.
+
+#### Fixes
+
+1. **Deploy made while the player was off** — A player that was off during a deploy could start up and keep playing its old content. It now fetches the deploy at start-up.
+2. **Scheduled TV ON missed after TV OFF** — After a scheduled TV OFF the device could go to sleep and miss the TV ON time. See the upgrade notes for the change in TV OFF.
+3. **Scheduled playlist starting a minute late** — A playlist scheduled for a given minute could start a minute late.
+4. **Side-zone video kept running** — A video in the side zone could keep playing after its turn ended.
+5. **Web player on plain http** — The web player opened from a server without https failed every download. It now plays the files straight from the server.
+
+#### Upgrade notes
+
+1. **TV OFF is a blank screen, not device standby** — At TV OFF the app blanks the screen and keeps the device awake, so that the scheduled TV ON runs. A TV connected over HDMI may stay powered during the off period.
+2. **Opening the menu during a weblink** — While a weblink is on screen, Down on the remote goes to the web page. Hold Down for about a second, or press the Menu key, to open the menu.
+3. **Menu key** — The Menu key now opens the menu. Before, it was passed to the page on screen.
+
 ### 5.6.3
 
 A fix release on top of 5.6.2. A PDF, PowerPoint or image replaced by a new file with the same name now shows the new version the next time it plays, without a redeploy. Software updates on players booted to the console, such as a Pi Zero 2 W in runner mode, no longer stop half way.

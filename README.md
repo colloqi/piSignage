@@ -14,13 +14,16 @@ download their content and keep playing it through network outages.
 A player connects to the screen over HDMI (or DSI/DisplayPort) and needs a network connection to reach
 pisignage.com or your own server.
 
-## New: piSignage 5.6.3
+## New: piSignage 5.6.5
 
-Player2 5.6.3 and Server 5.6.3 are out:
-- **Raspberry Pi and Linux:** update existing players from the server. New installs start from the
-  [5.6.1 images](#latest-images-561-based-on-raspberry-pi-os-trixie) and update from the server afterwards
-- **Android and Amazon Signage Stick:** the 5.6.3 app brings synchronized playback, cloud folders, the
-  slide countdown and week-of-month scheduling to Android. See the
+Server 5.6.5 and the Android app 5.6.5 are out. Player2 for Raspberry Pi and Linux is at 5.6.3:
+- **Raspberry Pi and Linux:** update existing players to Player2 5.6.3 from the server. New installs start
+  from the [5.6.1 images](#latest-images-561-based-on-raspberry-pi-os-trixie) and update from the server
+  afterwards
+- **Android and Amazon Signage Stick:** the app is now on 5.6.5, with smoother video-to-video playback,
+  support for older Android devices (Android 7.0) and a fix for deploys made while the player was off.
+  At TV OFF the app now blanks the screen instead of putting the device in standby. Since 5.6.3 the app
+  has synchronized playback, cloud folders, the slide countdown and week-of-month scheduling. See the
   [Player2 release notes](<RELEASE NOTES - Player 5.x.x.md>)
 
 **Player2 5.6.3** is a fix release:
@@ -37,14 +40,23 @@ It includes **Player2 5.6.2**:
 - **Fixes** for the RSS ticker item duration, license download on some self-hosted servers, and keyboards
   plugged in after the player starts.
 
-**Server 5.6.3** includes:
-- Software updates are sent only to players that can install them, and the server shows the reason when
-  an update is not sent
-- A group setting that makes players ignore touch and click input on the screen
-- An account setting that plays playlists and groups with the same label as a player or its group
-- A player's additional playlists and groups no longer affect the other players of its group on deploy
-- From 5.6.2: resolution, orientation and other display settings for a single player, and settings for
-  several groups at once
+**Server 5.6.5** includes:
+- **Google Drive access to chosen files only.** A connected Google account gives piSignage access to the
+  files picked for it, not to the whole Drive. Choosing files needs a New UI release with the file picker.
+- **Canvas designs are stored on the server** with the account, so they are available from any browser.
+  The Canvas editor comes with the New UI.
+- **Docker install for self-hosted servers**, built on your own machine from the release zip.
+- Sign-in attempts on pisignage.com from one network address are limited to 60 in 5 minutes
+- From 5.6.4:
+  - App Store apps with Google and Microsoft content show it only on the account's own players
+  - Passwords, tokens and other credentials are masked in the audit log
+  - Microsoft 365 asks only for permission to read files until calendars or meeting rooms are used
+  - A change of two-factor method takes effect only after the new code is entered
+- From 5.6.3:
+  - Software updates are sent only to players that can install them, and the server shows the reason
+    when an update is not sent
+  - A group setting that makes players ignore touch and click input on the screen
+  - An account setting that plays playlists and groups with the same label as a player or its group
 
 > **Before you upgrade:**
 > - Player2 releases after 5.5.4 need a player running Node 20. A player on the older Node 14 build is
@@ -56,13 +68,17 @@ It includes **Player2 5.6.2**:
 >   minutes longer to play again.
 > - Players updating from a version before 5.6.0 also run the 5.6.0 upgrade steps, including a full OS
 >   upgrade on Raspberry Pi.
+> - Google accounts connected before Server 5.6.5 keep working. After such an account is reconnected,
+>   choose its files again in place of its folders.
+> - A Docker install of the self-hosted server needs a license issued for the domain only. Ask for one
+>   when you order or move to Docker.
 >
 > See the [Player2 release notes](<RELEASE NOTES - Player 5.x.x.md>) and the
 > [Server release notes](<RELEASE NOTES - Server.md>) for details.
 
 ## Contents
 
-- [New: piSignage 5.6.3](#new-pisignage-563)
+- [New: piSignage 5.6.5](#new-pisignage-565)
 - [Managing screens in four steps](#managing-screens-in-four-steps)
 - [Features](#features)
 - [Ways to manage players](#ways-to-manage-players)
@@ -118,9 +134,9 @@ It includes **Player2 5.6.2**:
 - Bulk tools such as player autoconfiguration
 
 Some features need a recent server and player. For example, synchronized playback, cloud folders and
-week-of-month scheduling need server and Player2 5.6.0 or later, or the Android app 5.6.3. Web players
-and older Android apps ignore week-of-month and play on every matching weekday. The [release notes](#release-notes) say what each
-version needs.
+week-of-month scheduling need server and Player2 5.6.0 or later, or the Android app 5.6.3 or later. Web
+players and older Android apps ignore week-of-month and play on every matching weekday. The
+[release notes](#release-notes) say what each version needs.
 
 Visit [pisignage.com](https://www.pisignage.com) for more about features and plans.
 
@@ -154,7 +170,7 @@ Use an SD card of at least 16 GB, class 10 or above.
 
 ##### Latest images: 5.6.1, based on Raspberry Pi OS Trixie
 
-**New:** 5.6.3 is installed by updating from the server; see [what's in 5.6.3](#new-pisignage-563).
+**New:** Player2 5.6.3 is installed by updating from the server; see [what's new](#new-pisignage-565).
 
 - [Version 5.6.1 (64-bit)](https://pisignage.s3.us-east-1.amazonaws.com/pisignage-images/pisignage_5.6.1.img.zip)
   for Pi 4, Pi 5 and their variants, based on Raspberry Pi OS Trixie (released 6 October 2026)
@@ -217,10 +233,10 @@ Follow the [installation instructions](https://pisignage.com/releases/Player2_in
 
 ## Android, Amazon Signage Stick and web players
 
-- **Android:** the piSignage app, now on 5.6.3, is on the [Google Play Store](https://play.google.com/store/apps/details?id=com.pisignage.player2&hl=en&gl=US).
-  The player is also available as a [custom APK (5.6.3)](https://drive.google.com/file/d/1GEekvfZXplNlCKbkznqGrkmK7qMru_5J/view?usp=sharing)
+- **Android:** the piSignage app, now on 5.6.5, is on the [Google Play Store](https://play.google.com/store/apps/details?id=com.pisignage.player2&hl=en&gl=US).
+  The player is also available as a [custom APK (5.6.5)](https://drive.google.com/file/d/1Lt34c3M1gsVFxA1NYhB5r30Yl9rVlQF9/view?usp=drive_link)
   that supports future over-the-air updates.
-- **Amazon Signage Stick:** piSignage 5.6.3 is available on the [Amazon Signage Stick](https://signage.amazon.com/cms-partners/pisignage)
+- **Amazon Signage Stick:** piSignage 5.6.5 is available on the [Amazon Signage Stick](https://signage.amazon.com/cms-partners/pisignage)
   ([setup instructions](https://signage.amazon.com/support/getting-started)).
 - **Web app:** the [web app](https://pisignage.com/player2/) runs the player in any modern browser. It is
   useful for trying piSignage out, or for screens that already have a browser.
