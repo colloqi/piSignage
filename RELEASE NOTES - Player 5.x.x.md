@@ -9,9 +9,80 @@ For server-side notes, see [RELEASE NOTES - Server.md](<RELEASE NOTES - Server.m
 
 ## Player2 (version 4.x.x onwards)  
 
+### 5.6.5 (Raspberry Pi and Linux player)
+
+A fix release on top of 5.6.3 with two security fixes, recommended for all players. Scheduled playlists switch on time, the RSS ticker keeps working on slow networks, a new deploy is taken while a failed download is being retried, and uploaded HTML assets can read the details of the player they run on. There was no Raspberry Pi 5.6.4 release.
+
+> **Before you upgrade: the player now checks the server's certificate.**
+>
+> Up to 5.6.3 the player downloaded its files without checking the certificate of the server. From 5.6.5 it checks it for the media sync, the license, software updates and the live connection to the server, whenever the server has a public name.
+>
+> - **You use pisignage.com and nothing inspects your network traffic:** nothing to do.
+> - **You host your own server on a public name** (for example `signage.yourcompany.com`) with a self-signed certificate, a certificate from your own authority, an expired certificate, or one issued for another name: the player shows "Disconnected" after the update and stops receiving new content.
+> - **Your firewall or proxy inspects encrypted traffic** and re-signs it with a company certificate: the same happens, for players on pisignage.com too.
+> - **The player's clock is wrong** and it cannot reach a time server (NTP): the same happens.
+>
+> What to do is in the upgrade notes below. A self-hosted server reached by IP address, or by a private name such as `server.local` or `server.lan`, works as before.
+
+#### Security
+
+1. **Web UI password** — A way to reach the player's web UI and API from the local network without the password has been closed. Until a player is updated, turning on *Disable Web UI* protects it.
+2. **Verified connection to the server** — The player checks the server's certificate and never drops to an unencrypted connection when the server has a public name.
+
+#### New features
+
+1. **Player details for uploaded HTML assets** — An uploaded `.html` or zip asset can read the player's serial number, IP address, name and group with `JSON.parse(window.name)`, for example to show content for that screen. Weblinks still take these through the `__cpuid__`, `__ipaddress__`, `__playername__` and `__group__` placeholders in the URL.
+
+#### Improvements
+
+1. **"Disconnected" explained** — The welcome screen says why the player cannot reach the server: cable or Wi-Fi not connected, no IP address, no router, DNS failing, no internet access, a firewall or proxy blocking the server, or a certificate that could not be verified.
+2. **RSS ticker keeps its items** — If the feed cannot be fetched, the ticker keeps showing the last items and tries again after a minute. A slow network no longer replaces the ticker with "No feed available".
+3. **YouTube captions are off** — Captions in YouTube videos shown in Chromium are turned off unless the group's show-subtitles setting is on.
+
+#### Fixes
+
+1. **Scheduled playlist starting a minute late** — A playlist scheduled for a given minute could start a minute late, and a short Domination window could be skipped.
+2. **New deploy during a network outage** — A player that was retrying a failed download could ignore a newer deploy for up to 55 minutes, or go back to the older one afterwards. It now takes the new deploy at once, and tries again as soon as it reconnects to the server.
+3. **Deploy onto a full disk** — When a download fails because the disk is full, the player removes the files of the previous deploy, so the next attempt has room. Before, the same deploy failed every time.
+4. **Failed downloads are fetched again** — A download that failed on a disk or certificate error is no longer treated as complete.
+5. **Synchronized playback** — The first asset after a playlist start is in step with the other players too, and shuffle no longer puts a player in an order of its own.
+6. **Weblinks kept in memory (X11 desktops)** — A fullscreen weblink no longer stays on top of the images and PDFs that follow it, and the first weblink of a playlist is no longer reloaded on every loop.
+7. **Title bar on weblink windows** — Weblink windows that are not fullscreen no longer show a title bar on Raspberry Pi X11 desktops.
+8. **Logo** — The logo no longer shows a broken-image icon while its file is still downloading.
+9. **Slide countdown** — Videos set to play to their end show the countdown on the first play after a deploy or restart too.
+10. **Link placeholders in capitals** — A weblink placeholder written in capitals, such as `__CPUID__`, now works.
+11. **Clearer player log** — An empty or damaged playlist file is reported with what is wrong with it.
+
+#### Upgrade notes
+
+1. **If the player shows "Disconnected" after the update** — The welcome screen names the reason under the connection status.
+   - *"The server certificate is not valid on the player's date"*: set the player's date and time, or let it reach a time server.
+   - *Your own server with a self-signed or private certificate*: the best fix is a certificate from a public authority, such as Let's Encrypt. If your company has its own authority, copy its certificate to `/usr/local/share/ca-certificates/` on the player, run `sudo update-ca-certificates` and restart the player.
+   - *A firewall or proxy that inspects encrypted traffic*: install the company certificate on the player as above, or exclude the piSignage server from inspection.
+   - *If none of these is possible*: add the line `PISIGNAGE_ALLOW_UNVERIFIED_SERVER=true` to the file `.env` in the home directory of the player and restart it. This turns the check off for that player and can only be set on the player itself. The connection is then no longer protected against someone on the player's network posing as the server, so use it only on a network you trust. Set it before the update to avoid any interruption.
+   - *Your server speaks only http*: enter the server address with `http://` in front.
+2. **How the server address is treated**
+
+   | Server as configured | Public name (e.g. `signage.acme.com`) | LAN name or IP address |
+   |---|---|---|
+   | `http://…` | not encrypted, as before | not encrypted, as before |
+   | `https://…` | encrypted, the certificate must be valid | encrypted, the certificate is not checked |
+   | name only | encrypted only, the certificate must be valid | tries https, then http, as before |
+
+3. **Players already showing YouTube captions** stop showing them after the first single YouTube video played on 5.6.5.
+4. **Players installed on an X11 desktop** that show the ticker or widgets behind a fullscreen weblink need these tools installed once: `sudo apt-get install -y xdotool wmctrl xbindkeys scrot`. New installs include them.
+5. Upgrades from before 5.6.1 also run the earlier upgrade steps, including the 5.6.0 OS upgrade. See 5.6.0 below.
+
+###### Known issues
+
+1. **Servers on an IP address** are not verified, as certificates are not normally issued for bare addresses.
+2. **YouTube playlist links** start without captions only once a single YouTube video has played on that player.
+3. **Shuffle with synchronized playback** starts once the player's clock is synchronized by NTP; until then the player plays in playlist order.
+4. **A deploy larger than the disk** still cannot be downloaded. The player then plays the new playlist with files missing until space is made.
+
 ### 5.6.5 (Android and Amazon Signage Stick app)
 
-An update to the Android and Amazon Signage Stick app; the Raspberry Pi and Linux player stays at 5.6.3. Video plays more smoothly from one video to the next, a deploy made while the player was off is no longer missed, the menu follows portrait layouts, and the app runs on older Android devices. There was no Android 5.6.4 release. The app is on the Google Play Store and the Amazon Appstore.
+An update to the Android and Amazon Signage Stick app. Video plays more smoothly from one video to the next, a deploy made while the player was off is no longer missed, the menu follows portrait layouts, and the app runs on older Android devices. There was no Android 5.6.4 release. The app is on the Google Play Store and the Amazon Appstore.
 
 #### New features
 
