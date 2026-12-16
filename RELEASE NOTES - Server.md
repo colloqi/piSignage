@@ -15,14 +15,30 @@ For player-side notes, see:
 
 #### 5.6.6   Server Release
 1. Raspberry Pi players: a test channel for player software updates
-    - A screen can be set to the Test channel in its settings, to get new player releases before they are released to everyone
+    - A screen can be set to the Test channel, to get new player releases before they are released to everyone
     - A screen on the Test channel installs a new test release by itself, usually within an hour, and restarts when it does
     - Test releases may be less stable: use the Test channel on screens that can be reached easily
     - Available for Raspberry Pi players on the current (Node 20) player build; all other screens stay on the Stable channel
-    - Server side in this release; the setting comes with a New UI release
+    - Server side in this release; the setting in the screen's settings comes with a New UI release
     - Self-hosted: a test release is published from the server's own releases folder with a `package-p2-test.json` file next to `package-p2.json`
 2. Player software updates: a player that was offline when a scheduled update ran is now updated when it is next online
     - Applies to accounts that have run a scheduled update; their players below that version are updated to it
+    - Raspberry Pi players only; a player that does not take the update is asked again at most once a day
+    - A scheduled update is not sent for a player release that is not in the server's releases folder
+3. Playlists
+    - Opening a playlist no longer removes a valid asset from it, and keeps the playlist's other details when an expired or deleted asset is removed
+    - Saving a playlist keeps the groups it is visible in; a collaborator limited to certain groups can add or remove only those groups
+4. Security: stricter checks on password reset and password change requests, on the groups a screen can be assigned to, and on zip files in a group export
+5. Uploads no longer fail for accounts that have saved a Canvas brand kit
+6. Interactive pages with a target group can be saved again
+    - The page's QR code is removed from the group's screens when the page is deleted or moved to another group
+7. Group export now unpacks zip assets as intended
+8. Calendar and other Microsoft 365 and Google integrations identify themselves as `piSignage/1.0`
+    - An Exchange Online organisation that allows applications by name adds `piSignage/*` to its list
+9. Old web addresses such as `/players` and `/subscriptions` open the matching page of the New UI
+10. Web players (PWA and preview) 5.6.6, Android player 5.6.5
+11. Self-hosted: the upgrade script says when its package installation step is running (it prints nothing for several minutes), installs fewer packages, and stops with a clear message when files cannot be replaced or the package registry cannot be reached
+    - Files in the install that belong to another user are found before the upgrade starts; volumes mounted inside the install and the players' synced folders are left alone
 
 #### 5.6.5   Server Release
 1. Google Drive: a connected Google account now gives piSignage access only to the files chosen for it, not to the whole Drive
