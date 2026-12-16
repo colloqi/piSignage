@@ -13,6 +13,17 @@ For player-side notes, see:
 
 ---
 
+#### 5.6.6   Server Release
+1. Raspberry Pi players: a test channel for player software updates
+    - A screen can be set to the Test channel in its settings, to get new player releases before they are released to everyone
+    - A screen on the Test channel installs a new test release by itself, usually within an hour, and restarts when it does
+    - Test releases may be less stable: use the Test channel on screens that can be reached easily
+    - Available for Raspberry Pi players on the current (Node 20) player build; all other screens stay on the Stable channel
+    - Server side in this release; the setting comes with a New UI release
+    - Self-hosted: a test release is published from the server's own releases folder with a `package-p2-test.json` file next to `package-p2.json`
+2. Player software updates: a player that was offline when a scheduled update ran is now updated when it is next online
+    - Applies to accounts that have run a scheduled update; their players below that version are updated to it
+
 #### 5.6.5   Server Release
 1. Google Drive: a connected Google account now gives piSignage access only to the files chosen for it, not to the whole Drive
     - Files are chosen in Google's own file picker, for assets that players download, for files synced to the asset library and for the App Store Drive app (up to 100 files in the app)
