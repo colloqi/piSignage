@@ -16,8 +16,8 @@ pisignage.com or your own server.
 
 ## New: piSignage 5.6.5
 
-Server 5.6.5 and the Android app 5.6.5 are out. Player2 for Raspberry Pi and Linux is at 5.6.3:
-- **Raspberry Pi and Linux:** update existing players to Player2 5.6.3 from the server. New installs start
+Server 5.6.5, Player2 5.6.5 for Raspberry Pi and Linux and the Android app 5.6.5 are out:
+- **Raspberry Pi and Linux:** update existing players to Player2 5.6.5 from the server. New installs start
   from the [5.6.1 images](#latest-images-561-based-on-raspberry-pi-os-trixie) and update from the server
   afterwards
 - **Android and Amazon Signage Stick:** the app is now on 5.6.5, with smoother video-to-video playback,
@@ -26,7 +26,18 @@ Server 5.6.5 and the Android app 5.6.5 are out. Player2 for Raspberry Pi and Lin
   has synchronized playback, cloud folders, the slide countdown and week-of-month scheduling. See the
   [Player2 release notes](<RELEASE NOTES - Player 5.x.x.md>)
 
-**Player2 5.6.3** is a fix release:
+**Player2 5.6.5** is a fix release with two security fixes, recommended for all players:
+- **Security.** A way to reach the player's web UI without the password is closed, and the player now
+  checks the server's certificate. See "Before you upgrade" below.
+- **Scheduled playlists switch on time.** A scheduled switch could happen a minute late.
+- **Downloads.** A new deploy is taken while a failed download is being retried, and a deploy onto a
+  full disk makes room for itself.
+- **RSS ticker** keeps its items on a slow network, and **YouTube captions** are off unless subtitles
+  are turned on.
+- **Uploaded HTML assets** can read the name, ID, group and IP address of the player they run on.
+- **"Disconnected" explained.** The welcome screen says why the player cannot reach the server.
+
+It includes **Player2 5.6.3**:
 - **Replaced files show up without a redeploy.** A PDF, PowerPoint or image replaced by a new file with the
   same name, in a synced or local folder, now shows the new version the next time it plays.
 - **PDFs** turn pages at the right times after a zone change, and use less memory.
@@ -34,7 +45,7 @@ Server 5.6.5 and the Android app 5.6.5 are out. Player2 for Raspberry Pi and Lin
   as a Pi Zero 2 W in runner mode, could stop half way and leave the player restarting. A player that
   finds an unfinished update now completes it.
 
-It includes **Player2 5.6.2**:
+and **Player2 5.6.2**:
 - **Slide countdown.** A playlist can show how long the current slide stays up, for example "Next in 0:09".
 - **Blend is a true cross-dissolve**, and all transitions take 0.5 s instead of 1 s.
 - **Fixes** for the RSS ticker item duration, license download on some self-hosted servers, and keyboards
@@ -58,10 +69,16 @@ It includes **Player2 5.6.2**:
   - An account setting that plays playlists and groups with the same label as a player or its group
 
 > **Before you upgrade:**
+> - **Player2 5.6.5 checks the server's certificate.** Nothing changes for players on pisignage.com
+>   unless a firewall or proxy inspects their encrypted traffic. A self-hosted server on a public name
+>   needs a certificate from a public authority, and a player with a wrong clock and no time server
+>   cannot connect. Such a player shows "Disconnected" after the update and stops receiving content.
+>   See the upgrade notes for 5.6.5 in the
+>   [Player2 release notes](<RELEASE NOTES - Player 5.x.x.md>) before updating.
 > - Player2 releases after 5.5.4 need a player running Node 20. A player on the older Node 14 build is
 >   updated to 5.5.4, the last release for it, and stays there.
 > - A Player2 older than 5.4.0 on an OS before Debian 12 (Bookworm) is first updated to 5.5.4. Update it
->   again afterwards to reach 5.6.3.
+>   again afterwards to reach 5.6.5.
 > - All transitions now take 0.5 s, and there is no setting to restore 1 s.
 > - A player booted to the console may reboot one extra time while updating to 5.6.3, and take a few
 >   minutes longer to play again.
