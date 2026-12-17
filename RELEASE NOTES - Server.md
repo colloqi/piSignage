@@ -19,7 +19,8 @@ For player-side notes, see:
     - A screen on the Test channel installs a new test release by itself, usually within an hour, and restarts when it does
     - Test releases may be less stable: use the Test channel on screens that can be reached easily
     - Available for Raspberry Pi players on the current (Node 20) player build; all other screens stay on the Stable channel
-    - Server side in this release; the setting in the screen's settings comes with a New UI release
+    - The Update channel setting is in the screen's settings in the New UI on pisignage.com
+    - Self-hosted: server side in this release; the setting comes with a later New UI release
     - Self-hosted: a test release is published from the server's own releases folder with a `package-p2-test.json` file next to `package-p2.json`
 2. Player software updates: a player that was offline when a scheduled update ran is now updated when it is next online
     - Applies to accounts that have run a scheduled update; their players below that version are updated to it
