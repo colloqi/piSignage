@@ -13,6 +13,22 @@ For player-side notes, see:
 
 ---
 
+#### 5.6.7   Server Release
+1. Security: stricter checks across the server; updating is recommended for self-hosted servers
+    - File names in asset, playlist, link, custom template and download requests
+    - Player serial numbers when a player registers or reports
+    - Creating client and collaborator accounts under another account
+    - Addresses the RSS feed service may fetch from
+2. Login: one-time code emails are limited to one every 30 seconds and 10 an hour per account
+    - A code already mailed keeps working during that time
+3. Signup: addresses at disposable mail domains are refused, also when signing up with Google or SAML
+4. Weather: the weather service adds a 3-hour forecast for 5 days with the chance of rain or snow, for the App Store weather widgets
+    - A request in another unit or language no longer gets a reply cached for a different one
+5. Google Calendar: only the title, location, start and end time of an event are read into piSignage pages
+6. Downloads: a new client account of a reseller, with no licenses yet, is no longer blocked on its first download
+7. Raspberry Pi players: 5.6.5 is the player release for all screens
+8. Self-hosted: the bundled New UI has the Update channel setting for Raspberry Pi screens (see 5.6.6)
+
 #### 5.6.6   Server Release
 1. Raspberry Pi players: a test channel for player software updates
     - A screen can be set to the Test channel, to get new player releases before they are released to everyone
