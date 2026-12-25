@@ -19,8 +19,11 @@ For player-side notes, see:
     - Player serial numbers when a player registers or reports
     - Creating client and collaborator accounts under another account
     - Addresses the RSS feed service may fetch from
+    - Pictures are checked by their content before a thumbnail is made, and uploaded SVG files are served with stricter browser restrictions (an SVG shown as a picture is unaffected)
+    - A custom notice template may use only the fields and conditions of the default template
 2. Login: one-time code emails are limited to one every 30 seconds and 10 an hour per account
     - A code already mailed keeps working during that time
+    - Password reset emails are limited to one a minute and 3 an hour per account; a link already mailed keeps working
 3. Signup: addresses at disposable mail domains are refused, also when signing up with Google or SAML
 4. Weather: the weather service adds a 3-hour forecast for 5 days with the chance of rain or snow, for the App Store weather widgets
     - A request in another unit or language no longer gets a reply cached for a different one
@@ -28,6 +31,9 @@ For player-side notes, see:
 6. Downloads: a new client account of a reseller, with no licenses yet, is no longer blocked on its first download
 7. Raspberry Pi players: 5.6.5 is the player release for all screens
 8. Self-hosted: the bundled New UI has the Update channel setting for Raspberry Pi screens (see 5.6.6)
+9. Self-hosted: a server with a load balancer or CDN in front of nginx sets `TRUSTED_PROXY_HOPS=2` (the number of proxies in front of the server; default 1)
+    - Without it, requests that are not signed in, such as weather and RSS from the players, are counted as coming from one address and can be refused
+10. Self-hosted: the server creates a `_uploads` folder in the media folder at startup for files being uploaded
 
 #### 5.6.6   Server Release
 1. Raspberry Pi players: a test channel for player software updates
