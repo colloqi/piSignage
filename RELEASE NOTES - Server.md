@@ -34,6 +34,8 @@ For player-side notes, see:
 9. Self-hosted: a server with a load balancer or CDN in front of nginx sets `TRUSTED_PROXY_HOPS=2` (the number of proxies in front of the server; default 1)
     - Without it, requests that are not signed in, such as weather and RSS from the players, are counted as coming from one address and can be refused
 10. Self-hosted: the server creates a `_uploads` folder in the media folder at startup for files being uploaded
+11. Stability: an incomplete message from a player, or a request that fails part-way, no longer disconnects other players from the server
+    - The failing request gets an error reply and the failure is written to the server log
 
 #### 5.6.6   Server Release
 1. Raspberry Pi players: a test channel for player software updates
