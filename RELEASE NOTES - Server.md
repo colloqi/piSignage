@@ -13,6 +13,18 @@ For player-side notes, see:
 
 ---
 
+#### 5.6.8   Server Release
+1. Server credits: the server now keeps count of the credits an account has purchased, apart from the free signup and yearly credits
+    - Credits bought, and credits added by piSignage support or by a reseller, count as purchased
+    - Monthly charges use the free credits first; purchased credits are used only when the free ones are spent
+    - The total credit balance and the monthly charges are unchanged
+2. Resellers: only purchased credits can be added to a client account
+    - The free signup and yearly credits stay with the reseller's own account
+    - Credits taken back from a client return to the reseller as before
+3. Monthly billing: a payment or credit change made at the moment an account is billed is always counted, and an account cannot be billed twice for the same month
+4. Login: a sign-in request with a malformed email or password gets the usual sign-in error
+5. Assets: a streaming link (`.tv`) that is not a YouTube address is now saved, without a thumbnail; before, it was not added
+
 #### 5.6.7   Server Release
 1. Security: stricter checks across the server; updating is recommended for self-hosted servers
     - File names in asset, playlist, link, custom template and download requests
