@@ -29,8 +29,8 @@ For player-side notes, see:
     - Uploading a file with the name of an existing playlist's file is refused
     - A notice name cannot start with `_`, and creating a notice with the name of an existing notice is refused
     - API: a playlist save whose `name` differs from the playlist in the URL is refused; use the rename call to rename a playlist
-7. Resellers: a reseller account starts with a pool of player licenses for its clients, and gets one player license with every subscription it buys
-    - An administrator can change a regular account into a reseller account
+7. Resellers: an administrator can change a regular account into a reseller account
+    - The account's licenses, credits and content are not changed
 8. Self-hosted: the server can be installed with Docker
     - Three containers run with Docker Compose: the server, MongoDB and nginx as the single public port
     - The image is built on your own machine from the release files; see the "Docker install" section of the installation instructions
