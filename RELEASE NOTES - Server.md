@@ -24,6 +24,17 @@ For player-side notes, see:
 3. Monthly billing: a payment or credit change made at the moment an account is billed is always counted, and an account cannot be billed twice for the same month
 4. Login: a sign-in request with a malformed email or password gets the usual sign-in error
 5. Assets: a streaming link (`.tv`) that is not a YouTube address is now saved, without a thumbnail; before, it was not added
+6. Playlists: a playlist can no longer be replaced or removed by an action on something else; updating is recommended for self-hosted servers
+    - Renaming a playlist to the name of an existing playlist is refused
+    - Uploading a file with the name of an existing playlist's file is refused
+    - A notice name cannot start with `_`, and creating a notice with the name of an existing notice is refused
+    - API: a playlist save whose `name` differs from the playlist in the URL is refused; use the rename call to rename a playlist
+7. Resellers: a reseller account starts with a pool of player licenses for its clients, and gets one player license with every subscription it buys
+    - An administrator can change a regular account into a reseller account
+8. Self-hosted: the server can be installed with Docker
+    - Three containers run with Docker Compose: the server, MongoDB and nginx as the single public port
+    - The image is built on your own machine from the release files; see the "Docker install" section of the installation instructions
+    - The release no longer installs development packages on the server
 
 #### 5.6.7   Server Release
 1. Security: stricter checks across the server; updating is recommended for self-hosted servers
